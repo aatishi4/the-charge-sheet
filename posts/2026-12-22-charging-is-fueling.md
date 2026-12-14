@@ -1,10 +1,10 @@
 ---
 title: Charging is fueling. Tax it like fueling.
 description: Minnesota taxes fast charging 5 cents a kWh, Uber drivers get 40% off at Electrify America, and batteries get pricier as grid markets open.
-date: 2026-12-14
+date: 2026-12-22
+publish: 2026-12-22T07:00:00-06:00
 tags: [taxes, policy, pricing, ride-hail, fleet, storage, grid]
 kind: weekly
-draft: true
 ---
 
 Three things from mid-December worth your time, and one thing I would do about them.
