@@ -1,0 +1,28 @@
+<svg viewBox="0 0 720 396" focusable="false">
+<text x="20" y="18">State tax on public charging, cents per kWh</text><text x="20" y="48" class="b">Minnesota, from July 2027</text>
+<rect class="lt" x="20" y="56" width="560" height="22" rx="5"/>
+<rect class="fb growx" x="20" y="56" width="560" height="22" rx="5" style="--d:0.10s"/>
+<text x="590" y="73" class="b count fade" data-dur="1.8" style="--d:0.30s">5.0</text>
+<text x="20" y="100">Oklahoma</text>
+<rect class="lt" x="20" y="108" width="560" height="22" rx="5"/>
+<rect class="fs growx" x="20" y="108" width="336" height="22" rx="5" style="--d:0.28s"/>
+<text x="366" y="125" class="count fade" data-dur="1.8" style="--d:0.48s">3.0</text>
+<text x="20" y="152">Montana</text>
+<rect class="lt" x="20" y="160" width="560" height="22" rx="5"/>
+<rect class="fs growx" x="20" y="160" width="336" height="22" rx="5" style="--d:0.46s"/>
+<text x="366" y="177" class="count fade" data-dur="1.8" style="--d:0.66s">3.0</text>
+<text x="20" y="204">Wisconsin</text>
+<rect class="lt" x="20" y="212" width="560" height="22" rx="5"/>
+<rect class="fs growx" x="20" y="212" width="336" height="22" rx="5" style="--d:0.64s"/>
+<text x="366" y="229" class="count fade" data-dur="1.8" style="--d:0.84s">3.0</text>
+<text x="20" y="256">Nebraska</text>
+<rect class="lt" x="20" y="264" width="560" height="22" rx="5"/>
+<rect class="fs growx" x="20" y="264" width="336" height="22" rx="5" style="--d:0.82s"/>
+<text x="366" y="281" class="count fade" data-dur="1.8" style="--d:1.02s">3.0</text>
+<text x="20" y="308">Iowa</text>
+<rect class="lt" x="20" y="316" width="560" height="22" rx="5"/>
+<rect class="fs growx" x="20" y="316" width="291" height="22" rx="5" style="--d:1.00s"/>
+<text x="321.2" y="333" class="count fade" data-dur="1.8" style="--d:1.20s">2.6</text>
+<path class="lt dash" d="M20,352 H580"/>
+<text x="20" y="380" class="fade" style="--d:1.78s">Sources: Minn. Stat. 296A.075; ARTBA TIAC, 2025</text>
+</svg>
