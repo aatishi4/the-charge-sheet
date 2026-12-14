@@ -140,6 +140,60 @@ def render(page, font, kicker, headline, desc, path):
     print(os.path.relpath(path, ROOT))
 
 
+# Blog post cards: the post's own header art across the bottom, so a LinkedIn or X share
+# reads as that post at a glance instead of a block of text. Drawn in its finished state.
+POST_TEMPLATE = """<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:IS;src:url(data:font/woff2;base64,%(font)s) format("woff2");font-weight:400 700;font-stretch:75%% 100%%}
+*{margin:0;box-sizing:border-box}
+:root{--white:#FFFFFF;--mist:#F3F7FB;--ink:#0D1F36;--slate:#5A6B80;--line:#DCE5EF;--blue:#2462F5;--ice:#E7EFFE;--amber:#E9A23B;--amber-soft:#FDF3E3}
+body{width:1200px;height:630px;font-family:IS,sans-serif;background:#fff;color:#0D1F36;position:relative;overflow:hidden}
+.top{padding:56px 72px 0}
+.row{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:14px;font-weight:700;font-size:30px;letter-spacing:-.01em}
+.mark{width:40px;height:40px}
+.kick{font-size:21px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#2462F5}
+h1{margin-top:34px;max-width:1056px;text-wrap:balance;font-size:%(size)dpx;line-height:1.07;letter-spacing:-.025em;font-weight:700}
+.art{position:absolute;left:72px;right:72px;bottom:62px}
+.art svg{display:block;width:100%%;height:auto;overflow:visible}
+.band{position:absolute;left:0;right:0;bottom:0;height:58px;background:#F3F7FB;padding:0 72px;display:flex;align-items:center;justify-content:space-between;font-size:21px;color:#5A6B80}
+.band b{color:#0D1F36;font-weight:600}
+%(spot_css)s
+.art.spot{max-width:none;margin:0}
+</style></head><body>
+<div class="top">
+  <div class="row"><div class="brand"><svg class="mark" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#2462F5"/><path d="M4.5 12.5q1.6-3 3.2 0t3.2 0L14 12.5h5.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>The Charge Sheet</div>
+  <div class="kick">%(kicker)s</div></div>
+  <h1>%(headline)s</h1>
+</div>
+<div class="art spot">%(art)s</div>
+<div class="band"><span><b>Aatish Patel</b> on the business of EV charging</span><span>chargesheet.io/blog</span></div>
+</body></html>"""
+
+
+def render_post(page, font, post, path):
+    """Card for one blog post: title plus the post's header art (posts/art/<slug>.svg, or its spot)."""
+    import spots
+    esc = lambda t: t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+    art = post['art']
+    art = art[art.index('<svg'):art.rindex('</svg>') + 6]
+    # The spot CSS without the phone rule that hides labels; play nothing, show the finished drawing.
+    spot_css = spots.CSS.split('@media print')[0]
+    title = post['title']
+    size = 64 if len(title) <= 48 else 56 if len(title) <= 70 else 50
+    kicker = 'The week in charging' if post['kind'] == 'weekly' else 'Essay'
+    page.emulate_media(reduced_motion='reduce')
+    page.set_content(POST_TEMPLATE % {'font': font, 'kicker': esc(kicker), 'headline': esc(title), 'size': size,
+                                      'art': art, 'spot_css': spot_css})
+    page.wait_for_timeout(250)
+    page.screenshot(path=path)
+    try:  # line art on a flat background: a 256-color palette is visually lossless and about a third the size
+        from PIL import Image
+        Image.open(path).convert('RGB').quantize(colors=256, method=Image.Quantize.MEDIANCUT).save(path, optimize=True)
+    except ImportError:
+        pass
+    print(os.path.relpath(path, ROOT))
+
+
 def render_home_side(page, font, kicker, headline, desc, path):
     """Cards for the home-side pages: home palette, house drawing."""
     esc = lambda t: t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
@@ -178,7 +232,7 @@ def render_home(page, font, path):
 def main():
     """python3 tools/og_images.py            pages, the blog card, and any post missing a card
        python3 tools/og_images.py SLUG ...   just those pages or posts (post slugs without the date); 'home' for og-image.png;
-                                             'home-side' for the 10 home-side cards"""
+                                             'home-side' for the 10 home-side cards; 'posts' for every blog post card"""
     from playwright.sync_api import sync_playwright
     import blog
     from build_pages import HOME_PAGES
@@ -210,10 +264,9 @@ def main():
                    os.path.join(out, 'blog.png'))
         for post in posts:
             path = os.path.join(out, 'blog-%s.png' % post['slug'])
-            if (only and post['slug'] not in only) or (not only and os.path.exists(path)):
+            if (only and post['slug'] not in only and 'posts' not in only) or (not only and os.path.exists(path)):
                 continue
-            kicker = 'The week in charging' if post['kind'] == 'weekly' else 'Blog'
-            render(page, font, kicker, post['title'], post['description'], path)
+            render_post(page, font, post, path)
         browser.close()
 
 
