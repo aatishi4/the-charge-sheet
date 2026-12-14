@@ -1,0 +1,16 @@
+<svg viewBox="0 0 720 258" focusable="false">
+<text x="20" y="18">Average ports per new US fast-charging site</text><text x="20" y="48">New non-Tesla site, Q3 2025</text>
+<rect class="lt" x="20" y="56" width="540" height="22" rx="5"/>
+<rect class="fs growx" x="20" y="56" width="169" height="22" rx="5" style="--d:0.10s"/>
+<text x="199.008" y="73" class="count fade" data-dur="1.8" style="--d:0.30s">4.1</text>
+<text x="20" y="106" class="b">New non-Tesla site, Q3 2026</text>
+<rect class="lt" x="20" y="114" width="540" height="22" rx="5"/>
+<rect class="fb growx" x="20" y="114" width="206" height="22" rx="5" style="--d:0.35s"/>
+<text x="236.107" y="131" class="b count fade" data-dur="1.8" style="--d:0.55s">5.0</text>
+<text x="20" y="164" class="a">New Tesla site, Q3 2026</text>
+<rect class="lt" x="20" y="172" width="540" height="22" rx="5"/>
+<rect class="fa growx" x="20" y="172" width="540" height="22" rx="5" style="--d:0.60s"/>
+<text x="570" y="189" class="a count fade" data-dur="1.8" style="--d:0.80s">13.1</text>
+<path class="lt dash" d="M20,214 H560"/>
+<text x="20" y="242" class="fade" style="--d:1.45s">Source: Paren, Q3 2026</text>
+</svg>
